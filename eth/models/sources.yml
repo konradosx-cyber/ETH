@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: eth
+    database: eth
+    schema: eth_schema
+    description: "Ehtereum blockchain data"
+    tables:
+      - name: contracts
+        description: "Ethereum contracts deployed on the blockchain. Includes contract metadata and ABI."
+      - name: token_transfers 
+        description: "Token transfers on the Ethereum blockchain."
+      - name: transactions
+        description: "Transactions on the Ethereum blockchain."

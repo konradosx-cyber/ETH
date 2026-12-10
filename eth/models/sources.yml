@@ -5,6 +5,10 @@ sources:
     database: eth
     schema: eth_schema
     description: "Ehtereum blockchain data"
+    freshness: 
+      warn_after: {count: 12, period: hour}
+      error_after: {count: 20, period: day}
+    loaded_at_field: to_timestamp(date) 
     tables:
       - name: contracts
         description: "Ethereum contracts deployed on the blockchain. Includes contract metadata and ABI."
@@ -12,3 +16,7 @@ sources:
         description: "Token transfers on the Ethereum blockchain."
       - name: transactions
         description: "Transactions on the Ethereum blockchain."
+        columns:
+          - name: hash
+            data_tests:
+              - unique

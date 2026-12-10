@@ -23,9 +23,6 @@ clean-targets:         # directories to be removed by `dbt clean`
   - "dbt_packages"
 
 seeds:
-  # This configures the default behavior for all seeds in this project. You can
-  # override these settings for individual seeds by adding a `+` to the front of
-  # the config key in the seed's .yml file.
   +database: seeds
   +schema: static
   
@@ -37,9 +34,18 @@ seeds:
 # files using the `{{ config(...) }}` macro.
 models:
   eth:
-      +materialized: table
-      +tags: ['eth', 'crypto']
-
+    +materialized: table
+    +tags: ['eth', 'crypto']
+    marts:
+      +tags:
+        - powerbi
+        - report
+      analytics:
+        stablecoin_activity_per_day:
+          +post-hook:
+            - GRANT USAGE ON DATABASE DBT TO ROLE TESTER;
+            - GRANT USAGE ON SCHEMA DBT.DBT_KONRAD TO ROLE TESTER;
+            - "{{ create_latest_version_view() }}"
 vars:
   token_name_var: 'link'
   token_address_var: '0x514910771af9ca656af840dff83e8264ecf986ca'
